@@ -66,6 +66,10 @@ vim.o.showtabline = 2
 vim.o.list = true
 vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣", lead = "·" }
 
+-- Diff with the histogram algorithm, which gives cleaner hunks than the default
+-- when code is moved or re-indented.
+vim.opt.diffopt:append({ "algorithm:histogram", "indent-heuristic" })
+
 -- Preview substitutions live, as you type!
 vim.o.inccommand = "split"
 

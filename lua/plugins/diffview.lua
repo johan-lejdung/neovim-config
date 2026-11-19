@@ -1,6 +1,6 @@
 return {
   "sindrets/diffview.nvim",
-  cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewToggleFiles", "DiffviewFocusFiles" },
+  cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewToggleFiles", "DiffviewFocusFiles", "DiffviewFileHistory" },
   opts = {
     file_panel = {
       win_config = { width = 50 },
@@ -28,6 +28,25 @@ return {
         vim.cmd("DiffviewOpen")
       end,
       desc = "git diff [v]iew (toggle)",
+    },
+    {
+      "<leader>hm",
+      function()
+        local branch = require("custom.git").default_branch()
+        if not branch then
+          vim.notify("No default branch found", vim.log.levels.WARN)
+          return
+        end
+        -- Three dots: diff from the merge base, so only this branch's changes show.
+        -- --imply-local uses the working-tree files on the right side, so they are editable.
+        vim.cmd("DiffviewOpen " .. branch .. "...HEAD --imply-local")
+      end,
+      desc = "git diff branch against [m]ain",
+    },
+    {
+      "<leader>hf",
+      "<cmd>DiffviewFileHistory %<cr>",
+      desc = "git [f]ile history",
     },
   },
 }

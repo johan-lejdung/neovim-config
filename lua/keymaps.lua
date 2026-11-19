@@ -18,6 +18,17 @@ vim.keymap.set("n", "<leader>ts", function()
   vim.opt.list = not vim.opt.list:get()
 end, { desc = "[T]oggle whitespace [s]ymbols" })
 
+-- 'diffopt' is global, so this applies to every diff window (Diffview, gitsigns diffthis, ...).
+vim.keymap.set("n", "<leader>hw", function()
+  local ignoring = vim.tbl_contains(vim.opt.diffopt:get(), "iwhite")
+  if ignoring then
+    vim.opt.diffopt:remove("iwhite")
+  else
+    vim.opt.diffopt:append("iwhite")
+  end
+  vim.notify("Diff whitespace changes: " .. (ignoring and "shown" or "ignored"))
+end, { desc = "git diff ignore [w]hitespace (toggle)" })
+
 vim.keymap.set("n", "<leader>yp", function()
   local path = vim.fn.expand("%:p")
   vim.fn.setreg("+", path)

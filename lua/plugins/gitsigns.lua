@@ -13,9 +13,40 @@
 -- options to `gitsigns.nvim`.
 --
 -- See `:help gitsigns` to understand what the configuration keys do
+-- Whether the signs currently show changes since the default branch instead of the index.
+-- The base is changed for all buffers, so this is shared across them.
+local signs_against_main = false
+
 return {
   { -- Adds git related signs to the gutter, as well as utilities for managing changes
     "lewis6991/gitsigns.nvim",
+    -- These two change settings for every buffer, so they are mapped globally instead of
+    -- in on_attach. That keeps them available in buffers gitsigns is not attached to,
+    -- such as the Diffview file panel.
+    init = function()
+      vim.keymap.set("n", "<leader>hW", function()
+        local enabled = require("gitsigns").toggle_word_diff()
+        vim.notify("Git word diff: " .. (enabled and "on" or "off"))
+      end, { desc = "git [W]ord diff (toggle)" })
+
+      vim.keymap.set("n", "<leader>hM", function()
+        local gitsigns = require("gitsigns")
+        if signs_against_main then
+          gitsigns.reset_base(true)
+          signs_against_main = false
+          vim.notify("Git signs: changes since index")
+          return
+        end
+        local sha, branch = require("custom.git").merge_base()
+        if not sha then
+          vim.notify("No default branch found", vim.log.levels.WARN)
+          return
+        end
+        gitsigns.change_base(sha, true)
+        signs_against_main = true
+        vim.notify("Git signs: changes since " .. branch)
+      end, { desc = "git signs against [M]ain (toggle)" })
+    end,
     opts = {
       signs = {
         add = { text = "+" },
