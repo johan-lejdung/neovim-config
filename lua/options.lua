@@ -63,7 +63,7 @@ vim.o.showtabline = 2
 --  It is very similar to `vim.o` but offers an interface for conveniently interacting with tables.
 --   See `:help lua-options`
 --   and `:help lua-options-guide`
-vim.o.list = true
+vim.o.list = false
 vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣", lead = "·" }
 
 -- Diff with the histogram algorithm, which gives cleaner hunks than the default
