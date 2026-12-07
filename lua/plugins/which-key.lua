@@ -64,6 +64,7 @@ return {
         { "<leader>t", group = "[T]oggle" },
         { "<leader>h", group = "Git [H]unk", mode = { "n", "v" } },
         { "<leader>o", group = "[O]cto" },
+        { "<leader>r", group = "[R]eview", mode = { "n", "x" } },
       },
     },
   },
